@@ -1,0 +1,24 @@
+# Exclude everything at the repository root
+/*
+
+# Except for project files
+!/cmake
+!/data
+!/src
+!/tests
+!/.github
+!/.gitignore
+!/buildspec.json
+!/CMakeLists.txt
+!/CMakePresets.json
+!/LICENSE
+!/README.md
+!/README.en.md
+!/CHANGELOG.md
+!/tools
+
+# Exclude macOS resource forks
+.DS_Store
+
+# Exclude the CMake build number cache
+/cmake/.CMakeBuildNumber

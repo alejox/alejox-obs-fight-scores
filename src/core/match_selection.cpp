@@ -81,6 +81,16 @@ std::optional<Match> automatic_match(const std::vector<Match> &all, int64_t now)
 		return *next;
 	if (just_finished)
 		return *just_finished;
+	// Before the card starts: its main event, the fight people tune in for.
+	if (next && !next->event_id.empty()) {
+		const Match *main_event = next;
+		for (const Match &match : all) {
+			if (match.event_id == next->event_id && match.state == MatchState::Scheduled &&
+			    match.card_order > main_event->card_order)
+				main_event = &match;
+		}
+		return *main_event;
+	}
 	if (next)
 		return *next;
 	if (last)

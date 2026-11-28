@@ -150,3 +150,21 @@ TEST_CASE(on_fight_night_the_next_bout_follows_the_last)
 	CHECK_EQ(listed[0].id, std::string("third"));
 	CHECK_EQ(listed[1].id, std::string("main"));
 }
+
+TEST_CASE(automatic_shows_the_main_event_before_the_card_starts)
+{
+	Match prelim = make_match("prelim", kNow + kHour, MatchState::Scheduled);
+	prelim.event_id = "ufc-1";
+	prelim.card_order = 1;
+	Match main_event = make_match("main", kNow + kHour, MatchState::Scheduled);
+	main_event.event_id = "ufc-1";
+	main_event.card_order = 12;
+	Match co_main = make_match("co-main", kNow + kHour, MatchState::Scheduled);
+	co_main.event_id = "ufc-1";
+	co_main.card_order = 11;
+	CHECK_EQ(automatic_match({prelim, main_event, co_main}, kNow)->id, std::string("main"));
+	// Once a fight is on, the card order rules again.
+	Match live = prelim;
+	live.state = MatchState::Live;
+	CHECK_EQ(automatic_match({live, main_event, co_main}, kNow)->id, std::string("prelim"));
+}

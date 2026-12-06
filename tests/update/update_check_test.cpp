@@ -11,20 +11,20 @@ namespace {
 
 const char *const kRelease = R"({
   "tag_name": "v0.3.0",
-  "html_url": "https://github.com/alejox/obs-fight-scores/releases/tag/v0.3.0",
+  "html_url": "https://github.com/alejox/alejox-obs-fight-scores/releases/tag/v0.3.0",
   "draft": false,
   "prerelease": false,
   "assets": [
     {"name": "obs-fight-scores-0.3.0-linux-x86_64.tar.gz",
-     "browser_download_url": "https://github.com/alejox/obs-fight-scores/releases/download/v0.3.0/obs-fight-scores-0.3.0-linux-x86_64.tar.gz",
+     "browser_download_url": "https://github.com/alejox/alejox-obs-fight-scores/releases/download/v0.3.0/obs-fight-scores-0.3.0-linux-x86_64.tar.gz",
      "size": 8686000,
      "digest": "sha256:b425dd1f59c1d1d5a62867b20f404d1eb00fb50fabf596a52b0bf59b40eb2ddf"},
     {"name": "obs-fight-scores-0.3.0-macos-arm64.zip",
-     "browser_download_url": "https://github.com/alejox/obs-fight-scores/releases/download/v0.3.0/obs-fight-scores-0.3.0-macos-arm64.zip",
+     "browser_download_url": "https://github.com/alejox/alejox-obs-fight-scores/releases/download/v0.3.0/obs-fight-scores-0.3.0-macos-arm64.zip",
      "size": 379722,
      "digest": "sha256:A8CDF5DA10B315947AB83289B00735C298395517C1872377608795F6C33C6F34"},
     {"name": "obs-fight-scores-0.3.0-windows-x64.zip",
-     "browser_download_url": "https://github.com/alejox/obs-fight-scores/releases/download/v0.3.0/obs-fight-scores-0.3.0-windows-x64.zip",
+     "browser_download_url": "https://github.com/alejox/alejox-obs-fight-scores/releases/download/v0.3.0/obs-fight-scores-0.3.0-windows-x64.zip",
      "size": 445675,
      "digest": null}
   ]
@@ -92,7 +92,7 @@ TEST_CASE(parse_latest_release_reads_tag_url_and_assets)
 	const auto release = parse_latest_release(kRelease);
 	REQUIRE(release.has_value());
 	CHECK_EQ(release->tag, "v0.3.0");
-	CHECK_EQ(release->html_url, "https://github.com/alejox/obs-fight-scores/releases/tag/v0.3.0");
+	CHECK_EQ(release->html_url, "https://github.com/alejox/alejox-obs-fight-scores/releases/tag/v0.3.0");
 	CHECK(!release->draft);
 	CHECK(!release->prerelease);
 	REQUIRE(release->assets.size() == 3);
@@ -201,28 +201,28 @@ TEST_CASE(current_update_platform_matches_the_build)
 TEST_CASE(is_trusted_download_url_accepts_only_this_projects_release_downloads)
 {
 	CHECK(is_trusted_download_url(
-		"https://github.com/alejox/obs-fight-scores/releases/download/v0.1.1/obs-fight-scores-0.1.1-macos-arm64.zip"));
+		"https://github.com/alejox/alejox-obs-fight-scores/releases/download/v0.1.1/obs-fight-scores-0.1.1-macos-arm64.zip"));
 	CHECK(!is_trusted_download_url(""));
-	CHECK(!is_trusted_download_url("https://github.com/alejox/obs-fight-scores/releases/download/"));
+	CHECK(!is_trusted_download_url("https://github.com/alejox/alejox-obs-fight-scores/releases/download/"));
 	CHECK(!is_trusted_download_url(
-		"http://github.com/alejox/obs-fight-scores/releases/download/v0.1.1/obs-fight-scores-0.1.1-macos-arm64.zip"));
+		"http://github.com/alejox/alejox-obs-fight-scores/releases/download/v0.1.1/obs-fight-scores-0.1.1-macos-arm64.zip"));
 	CHECK(!is_trusted_download_url(
 		"https://github.com/someone/else/releases/download/v0.1.1/obs-fight-scores-0.1.1-macos-arm64.zip"));
-	CHECK(!is_trusted_download_url("https://github.com.evil.example/alejox/obs-fight-scores/releases/download/"
+	CHECK(!is_trusted_download_url("https://github.com.evil.example/alejox/alejox-obs-fight-scores/releases/download/"
 				       "v0.1.1/x.zip"));
 	CHECK(!is_trusted_download_url(
-		"https://github.com/alejox/obs-fight-scores/releases/download/../../../other/x.zip"));
-	CHECK(!is_trusted_download_url("https://github.com/alejox/obs-fight-scores/releases/download/v1/x.zip?a=b"));
-	CHECK(!is_trusted_download_url("https://github.com/alejox/obs-fight-scores/releases/download/v1/x y.zip"));
+		"https://github.com/alejox/alejox-obs-fight-scores/releases/download/../../../other/x.zip"));
+	CHECK(!is_trusted_download_url("https://github.com/alejox/alejox-obs-fight-scores/releases/download/v1/x.zip?a=b"));
+	CHECK(!is_trusted_download_url("https://github.com/alejox/alejox-obs-fight-scores/releases/download/v1/x y.zip"));
 }
 
 TEST_CASE(is_trusted_release_page_accepts_only_this_projects_releases)
 {
-	CHECK(is_trusted_release_page("https://github.com/alejox/obs-fight-scores/releases/tag/v0.1.1"));
+	CHECK(is_trusted_release_page("https://github.com/alejox/alejox-obs-fight-scores/releases/tag/v0.1.1"));
 	CHECK(is_trusted_release_page(std::string(kReleasesPageUrl)));
 	CHECK(!is_trusted_release_page("javascript:alert(1)"));
-	CHECK(!is_trusted_release_page("https://example.com/alejox/obs-fight-scores/releases/tag/v0.1.1"));
-	CHECK(!is_trusted_release_page("https://github.com/alejox/obs-fight-scores/releases/tag/v0.1.1\"><b>"));
+	CHECK(!is_trusted_release_page("https://example.com/alejox/alejox-obs-fight-scores/releases/tag/v0.1.1"));
+	CHECK(!is_trusted_release_page("https://github.com/alejox/alejox-obs-fight-scores/releases/tag/v0.1.1\"><b>"));
 }
 
 TEST_CASE(decide_update_does_not_offer_the_running_release)

@@ -20,7 +20,7 @@ Plugin nativo para OBS Studio que muestra **las peleas de UFC en vivo**: el marc
 
 ## Instalación
 
-Descarga el archivo de tu sistema desde [Releases](https://github.com/alejox/obs-fight-scores/releases) y sigue `INSTALL.txt`:
+Descarga el archivo de tu sistema desde [Releases](https://github.com/alejox/alejox-obs-fight-scores/releases) y sigue `INSTALL.txt`:
 
 - **Windows**: cierra OBS y extrae la carpeta `obs-fight-scores` en `C:\ProgramData\obs-studio\plugins\`.
 - **macOS** (Apple Silicon, macOS 13+): cierra OBS y copia `obs-fight-scores.plugin` en `~/Library/Application Support/obs-studio/plugins/`. No está notarizado: si macOS lo bloquea, ejecuta `xattr -dr com.apple.quarantine ~/Library/Application\ Support/obs-studio/plugins/obs-fight-scores.plugin`.

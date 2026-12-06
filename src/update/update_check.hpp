@@ -12,15 +12,15 @@
 namespace mscore::update {
 
 inline constexpr std::string_view kLatestReleaseUrl =
-	"https://api.github.com/repos/alejox/obs-fight-scores/releases/latest";
+	"https://api.github.com/repos/alejox/alejox-obs-fight-scores/releases/latest";
 // Where a manual download goes when the release did not report its own page.
-inline constexpr std::string_view kReleasesPageUrl = "https://github.com/alejox/obs-fight-scores/releases/latest";
+inline constexpr std::string_view kReleasesPageUrl = "https://github.com/alejox/alejox-obs-fight-scores/releases/latest";
 inline constexpr std::string_view kPackagePrefix = "obs-fight-scores-";
 // Packages are only downloaded from this project's own release downloads.
 inline constexpr std::string_view kDownloadUrlPrefix =
-	"https://github.com/alejox/obs-fight-scores/releases/download/";
+	"https://github.com/alejox/alejox-obs-fight-scores/releases/download/";
 // Release pages linked from the update dialog.
-inline constexpr std::string_view kReleasePagePrefix = "https://github.com/alejox/obs-fight-scores/releases/";
+inline constexpr std::string_view kReleasePagePrefix = "https://github.com/alejox/alejox-obs-fight-scores/releases/";
 // The network layer holds a whole response in memory and refuses more than 16 MiB; release
 // packages are a few megabytes.
 inline constexpr std::uint64_t kMaxPackageBytes = 16ull * 1024 * 1024;

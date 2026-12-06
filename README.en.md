@@ -15,7 +15,7 @@ Native OBS Studio plugin that shows **UFC fights live**: the fight scoreboard wi
 
 ## Install
 
-Download your platform's file from [Releases](https://github.com/alejox/obs-fight-scores/releases) and follow `INSTALL.txt`. Then in OBS: **Sources → + → UFC · …**.
+Download your platform's file from [Releases](https://github.com/alejox/alejox-obs-fight-scores/releases) and follow `INSTALL.txt`. Then in OBS: **Sources → + → UFC · …**.
 
 ## Data
 

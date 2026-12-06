@@ -9,6 +9,7 @@
 
 #include <functional>
 #include <string>
+#include <utility>
 
 namespace mscore::render {
 
@@ -28,6 +29,8 @@ using ImageLookup = std::function<QImage(const std::string &url)>;
 
 // "Light Heavyweight" -> "Peso semipesado" (Spanish), or as it comes.
 QString weight_name(const std::string &weight_class, bool spanish);
+// A fight log entry in words ("Knockdown" -> "¡Derribo!" in Spanish) and its icon.
+std::pair<QString, MomentKind> moment_label(const std::string &what, bool spanish);
 // "KO/TKO", "Sumisión", "Decisión", or "Final" when ESPN does not say.
 QString method_name(Method method, const PanelLabels &labels);
 

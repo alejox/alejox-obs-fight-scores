@@ -27,6 +27,7 @@ add_library(
   core/goal_watch.cpp
   core/league_catalog.cpp
   core/match_selection.cpp
+  core/replay.cpp
   core/shared_selection.cpp
   core/sha256.cpp
   core/style_preset.cpp

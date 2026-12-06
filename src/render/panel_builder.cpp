@@ -29,7 +29,9 @@ Fighter fighter_of(const Team &team, const ImageLookup &images, QColor fallback)
 	return f;
 }
 
-std::pair<QString, MomentKind> moment(const std::string &what, bool spanish)
+} // namespace
+
+std::pair<QString, MomentKind> moment_label(const std::string &what, bool spanish)
 {
 	struct Entry {
 		const char *en;
@@ -66,8 +68,6 @@ std::pair<QString, MomentKind> moment(const std::string &what, bool spanish)
 	}
 	return {QString::fromStdString(what), MomentKind::Other};
 }
-
-} // namespace
 
 QString weight_name(const std::string &weight_class, bool spanish)
 {
@@ -179,7 +179,7 @@ void fill_moments(PanelView &view, const Match &fight, size_t rows, const PanelL
 			++view.takedowns;
 		else if (what == "Submission Attempt")
 			++view.submissions;
-		auto [text, kind] = moment(what, labels.spanish);
+		auto [text, kind] = moment_label(what, labels.spanish);
 		if (what == "Round Start") {
 			++round;
 			text += QStringLiteral(" ") + QString::number(round);

@@ -17,6 +17,8 @@ constexpr qreal kW = 1000;
 const QColor kInk(12, 14, 20);
 const QColor kPanel(18, 20, 28, 235);
 const QColor kLiveRed(225, 29, 46);
+const QColor kReplayAmber(245, 165, 36);
+const QColor kReplayInk(27, 29, 36);
 
 QFont font(qreal px, int weight, qreal spacing = 0)
 {
@@ -67,20 +69,22 @@ void live_pill(QPainter &p, QPointF center, qreal h, const PanelView &v)
 {
 	p.setFont(font(h * 0.55, QFont::Bold, 0.5));
 	const qreal tw = QFontMetricsF(p.font()).horizontalAdvance(v.status);
-	const qreal dot = v.live ? h * 0.3 : 0;
-	const qreal gap = v.live ? dot * 0.8 : 0;
+	const bool dotted = v.live && !v.replay;
+	const qreal dot = dotted ? h * 0.3 : 0;
+	const qreal gap = dotted ? dot * 0.8 : 0;
 	const qreal w = tw + dot + gap + h * 0.9;
 	const QRectF pill(center.x() - w / 2, center.y() - h / 2, w, h);
-	p.fillPath(rounded(pill, h / 2), v.live ? kLiveRed : QColor(48, 52, 66));
+	p.fillPath(rounded(pill, h / 2), v.replay ? kReplayAmber : v.live ? kLiveRed : QColor(48, 52, 66));
 	const qreal x = pill.center().x() - (tw + dot + gap) / 2;
-	if (v.live) {
+	if (dotted) {
 		p.save();
 		p.setPen(Qt::NoPen);
 		p.setBrush(QColor(255, 255, 255, static_cast<int>(255 * v.blink)));
 		p.drawEllipse(QRectF(x, pill.center().y() - dot / 2, dot, dot));
 		p.restore();
 	}
-	text(p, QRectF(x + dot + gap, pill.top(), tw + 2, h), v.status, Qt::AlignVCenter | Qt::AlignLeft, Qt::white, false);
+	text(p, QRectF(x + dot + gap, pill.top(), tw + 2, h), v.status, Qt::AlignVCenter | Qt::AlignLeft,
+	     v.replay ? kReplayInk : QColor(Qt::white), false);
 }
 
 QImage greyed(const QImage &image)

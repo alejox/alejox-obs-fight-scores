@@ -21,6 +21,9 @@ inline constexpr const char *kMatchKey = "match";
 // On: this source shares its league and match with every other linked source.
 inline constexpr const char *kLinkedKey = "linked";
 
+// The organization and fight every linked source shows (the replay dock follows it too).
+SharedSelection &shared_selection();
+
 // Start of a source's update: applies the link and returns the league and match to
 // show (already written back to `settings` when the group's differ). The caller
 // guards `state`; `previous` is what the source was showing.
@@ -37,6 +40,8 @@ QString kickoff_time(int64_t start_utc, const QLocale &locale);
 QString score_text(const Match &match);
 // A fight on air: "ROUND 2 · 3:14", "FIN DEL ROUND 2".
 QString game_status(const Match &fight);
+// A moment on replay from the dock, for `fight` as it stood then: "REPETICIÓN · R2".
+QString replay_status(const Match &fight);
 // The short center of a card row or a scoreboard: "13:00", "EN VIVO · R2", "KO/TKO · R2", "DECISIÓN".
 QString fight_center(const Match &fight);
 

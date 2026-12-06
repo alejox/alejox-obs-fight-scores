@@ -16,6 +16,7 @@ Plugin nativo para OBS Studio que muestra **las peleas de UFC en vivo**: el marc
   - **UFC · Momentos de la pelea**: derribos, takedowns e intentos de sumisión de cada round, en español, con sus contadores.
   - **UFC · Próximo evento**: nombre, fecha, cuenta regresiva y la pelea estelar con sus fotos.
 - **Fuentes conectadas**: con la casilla «Conectar con las demás fuentes de peleas», al cambiar la pelea en una fuente cambian todas.
+- **Dock de repeticiones** (**Ver → Paneles → UFC · Repeticiones**): vuelve a cualquier momento de la pelea (derribos, takedowns, intentos de sumisión, inicio y fin de cada round, el final) y el Marcador y los Momentos de la pelea conectados vuelven a ese momento con el round de entonces y la marca «REPETICIÓN · R2». Botones primero, anterior, repetir, siguiente y «VIVO»; barra de rounds con los momentos clave (clic en un round); filtros Todos, Derribos, Takedowns y Sumisiones; repetición automática de cada derribo e intento de sumisión (vuelve al vivo a los 12 s); atajos de teclado en **Ajustes → Atajos**; y el botón para apoyar en Ko-fi. El proveedor de datos no da el reloj de cada momento, así que se ubican por round.
 - **Se actualiza solo**: al abrir OBS revisa si hay versión nueva, muestra sus novedades y la instala al reiniciar. También en **Herramientas → AC Fight Scores: Buscar actualizaciones**.
 
 ## Instalación

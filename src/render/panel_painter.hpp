@@ -53,6 +53,9 @@ struct PanelView {
 	QString event_name, weight_class, rounds; // "5 rounds"
 	QString status;          // "ROUND 2 · 3:14", "SÁB 5 DIC · 13:00", "FINAL"
 	bool live = false;
+	// A moment on replay from the dock: `status` reads "REPETICIÓN · R2" and the pill
+	// is drawn in amber, without the live dot.
+	bool replay = false;
 	double blink = 1.0;
 	QString vs;              // "VS"
 	QString result_title;    // "KO/TKO"

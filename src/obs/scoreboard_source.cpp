@@ -5,6 +5,7 @@
 #include "core/league_catalog.hpp"
 #include "core/match.hpp"
 #include "core/match_selection.hpp"
+#include "core/replay.hpp"
 #include "core/style_preset.hpp"
 #include "feed/match_feed.hpp"
 #include "obs/match_picker.hpp"
@@ -87,6 +88,8 @@ struct ScoreboardSource {
 	double time = 0.0;
 	bool blink_on = true;
 	uint64_t seen_images = std::numeric_limits<uint64_t>::max();
+	uint64_t seen_replay = std::numeric_limits<uint64_t>::max();
+	bool seen_badge = true;
 	std::unordered_map<std::string, QImage> images; // decoded crests and flags, by URL
 	bool dirty = true;
 
@@ -261,6 +264,10 @@ render::ScoreView build_view(ScoreboardSource &self)
 	}
 
 	view.has_match = true;
+	// A moment on replay from the dock: the round it fell in and, at the finish, the result.
+	const ReplayCursor cursor = replay_channel().get();
+	const bool replaying = cursor.replaying(match->id);
+	const Match fight = replaying ? fight_until(*match, cursor.moment) : *match;
 	// The photo, or the flag while there is none. The loser fades to grey.
 	auto side = [&self](const Team &fighter, bool lost) {
 		QImage face = image_for(self, fighter.logo_url);
@@ -269,13 +276,17 @@ render::ScoreView build_view(ScoreboardSource &self)
 		const QColor color = lost ? QColor(90, 94, 104) : team_color(fighter);
 		return render::SideView{team_name(fighter, self.names), team_name(fighter, NameMode::Abbreviation), face, color};
 	};
-	const bool decided = match->state == MatchState::Finished && (match->home.winner || match->away.winner);
-	view.home = side(match->home, decided && !match->home.winner);
-	view.away = side(match->away, decided && !match->away.winner);
+	const bool decided = fight.state == MatchState::Finished && (fight.home.winner || fight.away.winner);
+	view.home = side(fight.home, decided && !fight.home.winner);
+	view.away = side(fight.away, decided && !fight.away.winner);
 	view.has_score = false; // the center carries the round or the result
-	view.score_home = QString::number(match->home.score.value_or(0));
-	view.score_away = QString::number(match->away.score.value_or(0));
-	fill_center_and_status(*match, view, obs_locale());
+	view.score_home = QString::number(fight.home.score.value_or(0));
+	view.score_away = QString::number(fight.away.score.value_or(0));
+	fill_center_and_status(fight, view, obs_locale());
+	if (replaying && cursor.badge) {
+		view.status = replay_status(fight);
+		view.live = false;
+	}
 	view.blink = self.blink_on ? 1.0 : 0.25;
 
 	return view;
@@ -351,6 +362,13 @@ void scoreboard_tick(void *data, float seconds)
 		}
 	}
 
+
+	const ReplayCursor cursor = replay_channel().get();
+	if (cursor.revision != self->seen_replay || cursor.badge != self->seen_badge) {
+		self->seen_replay = cursor.revision;
+		self->seen_badge = cursor.badge;
+		self->dirty = true;
+	}
 
 	// The live dot blinks once per second.
 	const bool live = self->snapshot.match && self->snapshot.match->in_progress();

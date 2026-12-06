@@ -2,6 +2,7 @@
 
 #include "core/espn.hpp"
 #include "core/league_catalog.hpp"
+#include "core/replay.hpp"
 #include "feed/details_feed.hpp"
 #include "feed/match_feed.hpp"
 #include "obs/match_picker.hpp"
@@ -75,6 +76,8 @@ struct PanelSource {
 	DetailsFeed::Snapshot data;
 	uint64_t seen_data = std::numeric_limits<uint64_t>::max();
 	uint64_t seen_images = std::numeric_limits<uint64_t>::max();
+	uint64_t seen_replay = std::numeric_limits<uint64_t>::max();
+	bool seen_badge = true;
 	std::unordered_map<std::string, QImage> images;
 	double time = 0, since_paint = 0;
 	int64_t painted_second = 0;
@@ -227,9 +230,17 @@ render::PanelView build_view(PanelSource &self)
 		return view;
 	}
 	view.has_data = true;
-	render::fill_fighters(view, *match, lookup);
-	view.status = status_text(*match);
-	view.live = match->in_progress();
+	// The moments go back to the one the replay dock shows, as the fight stood then.
+	const ReplayCursor cursor = replay_channel().get();
+	const bool replaying = self.content() == PanelContent::Moments && cursor.replaying(match->id);
+	const Match shown = replaying ? fight_until(*match, cursor.moment) : *match;
+	render::fill_fighters(view, shown, lookup);
+	view.status = status_text(shown);
+	view.live = shown.in_progress();
+	if (replaying && cursor.badge) {
+		view.status = replay_status(shown);
+		view.replay = true;
+	}
 	switch (self.content()) {
 	case PanelContent::FaceOff:
 		render::fill_face_off(view, *match, l);
@@ -249,7 +260,7 @@ render::PanelView build_view(PanelSource &self)
 		}
 		break;
 	case PanelContent::Moments:
-		render::fill_moments(view, *match, self.rows, l);
+		render::fill_moments(view, shown, self.rows, l);
 		break;
 	default:
 		break;
@@ -338,6 +349,15 @@ void panel_tick(void *data, float seconds)
 		const uint64_t generation = store->generation();
 		if (generation != self->seen_images) {
 			self->seen_images = generation;
+			self->dirty = true;
+		}
+	}
+
+	if (self->content() == PanelContent::Moments) {
+		const ReplayCursor cursor = replay_channel().get();
+		if (cursor.revision != self->seen_replay || cursor.badge != self->seen_badge) {
+			self->seen_replay = cursor.revision;
+			self->seen_badge = cursor.badge;
 			self->dirty = true;
 		}
 	}
